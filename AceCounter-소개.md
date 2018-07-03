@@ -1,4 +1,4 @@
-AceCounter+ Android SDK는 모바일 앱(App) 이용자들의 행동 패턴과 환경에 대해 실시간으로 분석하고
+AceCounter+ SDK는 모바일 앱(App) 이용자들의 행동 패턴과 환경에 대해 실시간으로 분석하고
 빠르게 변화하는 모바일 비즈니스와 마케팅 전략 수립을 위한 다양한 데이터를 제공합니다.
 
 
@@ -25,7 +25,7 @@ AceCounter+의 서비스 구조입니다. 웹브라우저 환경을 넘어서 �
 <br/>
 
 ## 서비스 신청
-지금 바로 AceCounter+ Android SDK를 사용해보세요.  
+지금 바로 AceCounter+ SDK를 사용해보세요.  
 모바일 앱분석 서비스 신청시 14일 동안 무료로 서비스를 이용하실 수 있습니다.  
 * [서비스 신청 바로가기](https://www.acecounter.com/www2/login/member_join.amz)  
 
