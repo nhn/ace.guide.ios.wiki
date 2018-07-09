@@ -1,6 +1,6 @@
-## AceCounter+ iOS SDK 소개
-* AceCounter+ SDK (ACE SDK, ACE iOS SDK)는 swift를 기반으로 작성된 Dynamic SDK 입니다
-* AceCounter+ SDK 는 objective-c에서도 브릿지 헤더파일을 import 해서 사용이 가능합니다.
+## AceCounter Plus iOS SDK 소개
+* AceCounter Plus SDK (ACE SDK, ACE iOS SDK)는 swift를 기반으로 작성된 Dynamic SDK 입니다
+* AceCounter Plus SDK 는 objective-c에서도 브릿지 헤더파일을 import 해서 사용이 가능합니다.
   * `#import <AceTM/AceTM-Swift.h>`
 * SDK 배포시 당시 배포된 최상위 xcode, swift 버전에 한해 앱 리뷰 테스트 까지 통과한 뒤 배포 합니다.
 * swift 하위 호환
@@ -13,7 +13,7 @@
     * 앱 배포시 x86_64, i386 아키텍처를 제거하는 run script를 사용해야합니다.
     * [ACE iOS SDK는 Universal Build로 fat file 형태로 제공됩니다.](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#ace-ios-sdk%EB%8A%94-universal-build%EB%A1%9C-fat-file-%ED%98%95%ED%83%9C%EB%A1%9C-%EC%A0%9C%EA%B3%B5%EB%90%A9%EB%8B%88%EB%8B%A4)
 
-## AceCounter+ SDK 사용 가능 환경
+## AceCounter Plus SDK 사용 가능 환경
 * xcode 9.3 이상
 * swift 4.1/objective-c
 * Internet 연결 가능한 iOS App Project
