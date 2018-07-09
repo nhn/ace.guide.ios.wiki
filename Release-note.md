@@ -1,4 +1,4 @@
-AceCounter+ iOS SDK 릴리스 노트 입니다.
+AceCounter Plus iOS SDK 릴리스 노트 입니다.
 
 * 1.0.8
     * 기능개선
