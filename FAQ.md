@@ -2,7 +2,7 @@
 데이터 수집이 정상적으로 이루어지고 있는지 확인하는 가장 간단한 방법 입니다.
 
 ### Live 대시보드 확인하기
-1. [AceCounter+ 서비스 페이지](https://new.acecounter.com/common/front)에 접속합니다.
+1. [AceCounter Plus 서비스 페이지](https://new.acecounter.com/common/front)에 접속합니다.
 2. 사이트에 로그인 합니다.
 3. `분석통계 바로가기`를 클릭합니다.
 4. `통계보기 > Live대시보드`에 진입합니다.
