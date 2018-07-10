@@ -3,7 +3,7 @@ AceCounter Plus SDK는 모바일 앱(App) 이용자들의 행동 패턴과 환�
 
 
 ## 서비스 구조  
-AceCounter+의 서비스 구조입니다. 웹브라우저 환경을 넘어서 모바일 앱 환경의 데이터 수집/분석을 제공합니다.
+AceCounter Plus의 서비스 구조입니다. 웹브라우저 환경을 넘어서 모바일 앱 환경의 데이터 수집/분석을 제공합니다.
 <p align="center">
 <img src="./assets/introduce_struct.png"/>
 </p>
