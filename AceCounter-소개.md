@@ -26,7 +26,6 @@ AceCounter+의 서비스 구조입니다. 웹브라우저 환경을 넘어서 �
 
 ## 서비스 신청
 지금 바로 AceCounter+ SDK를 사용해보세요.
-모바일 앱분석 서비스 신청시 14일 동안 무료로 서비스를 이용하실 수 있습니다.
 * [서비스 신청 바로가기](https://new-admin.acecounter.com/common/front/signUp)
 
 
