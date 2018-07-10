@@ -1,5 +1,5 @@
 * [Home](./)
-* [ACECounter 소개](./AceCounter-%EC%86%8C%EA%B0%9C)
+* [ACECounter Plus 소개](./AceCounter-%EC%86%8C%EA%B0%9C)
 * [설치 가이드](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
 * API 가이드
   * [1.1 lifecycle 관련](./1.1-API-%EA%B0%80%EC%9D%B4%EB%93%9C(lifecycle-%EA%B4%80%EB%A0%A8))
