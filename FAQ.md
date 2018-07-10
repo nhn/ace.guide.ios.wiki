@@ -23,7 +23,7 @@ Xcode의 Console 창에 오류 메세지가 없는지 확인합니다.
 
 ### 2단계 : 필수 정보 확인
 필수 설정 정보가 올바르게 입력 되었는지 확인합니다.
-1. [AceCounter+ 서비스 페이지](https://new.acecounter.com/common/front)에 접속합니다.
+1. [AceCounter Plus 서비스 페이지](https://new.acecounter.com/common/front)에 접속합니다.
 2. 사이트에 로그인 후 `서비스 관리`로 이동합니다.
 3. `분석스크립트 > 분석스크립트`에 이동합니다.
 4. 리스트를 활성화 하여 `AceCounter SID`를 확인 한 후 SDK에 잘못 입력되지 않았나 확인합니다.
