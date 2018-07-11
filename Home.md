@@ -1,4 +1,4 @@
-## AceCounter Plus iOS SDK 소개
+## AceCounter Plus iOS SDK 가이드입니다.
 * AceCounter Plus iOS SDK (ACE SDK, ACE iOS SDK)는 swift를 기반으로 작성된 Dynamic SDK 입니다
 * AceCounter Plus iOS SDK 는 objective-c에서도 브릿지 헤더파일을 import 해서 사용이 가능합니다.
   * `#import <AceTM/AceTM-Swift.h>`
