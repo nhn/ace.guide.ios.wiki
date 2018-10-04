@@ -11,6 +11,5 @@
   * [1.7 검색 관련](./1.7-API-%EA%B0%80%EC%9D%B4%EB%93%9C(%EA%B2%80%EC%83%89-%EA%B4%80%EB%A0%A8))
 * [cordova plugin 설치 가이드](./cordova-plugin-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
   * [javascript API 가이드](./cordova-javascript-api-%EA%B0%80%EC%9D%B4%EB%93%9C)
-* [CocoaPods 설치 가이드](./cocoapods-설치-가이드)
 * [릴리스 노트](./Release-note)
 * [FAQ](./FAQ)
