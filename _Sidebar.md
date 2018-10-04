@@ -1,6 +1,6 @@
 * [Home](./)
-* [AceCounter Plus 소개](https://github.com/nhnent/ace.guide.ios/wiki/AceCounter-Plus-%EC%86%8C%EA%B0%9C)
-* [설치 가이드](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
+* [AceCounter Plus 소개](./AceCounter-Plus-%EC%86%8C%EA%B0%9C)
+* [native 설치 가이드](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
 * API 가이드
   * [1.1 lifecycle 관련](./1.1-API-%EA%B0%80%EC%9D%B4%EB%93%9C(lifecycle-%EA%B4%80%EB%A0%A8))
   * [1.2 페이지 뷰 관련](./1.2-API-%EA%B0%80%EC%9D%B4%EB%93%9C(%ED%8E%98%EC%9D%B4%EC%A7%80-%EB%B7%B0-%EA%B4%80%EB%A0%A8))
@@ -9,5 +9,7 @@
   * [1.5 deeplink, push 관련](./1.5-API-%EA%B0%80%EC%9D%B4%EB%93%9C(deeplink,-push-%EA%B4%80%EB%A0%A8))
   * [1.6 커머스 관련](./1.6-API-%EA%B0%80%EC%9D%B4%EB%93%9C(%EC%BB%A4%EB%A8%B8%EC%8A%A4-%EA%B4%80%EB%A0%A8))
   * [1.7 검색 관련](./1.7-API-%EA%B0%80%EC%9D%B4%EB%93%9C(%EA%B2%80%EC%83%89-%EA%B4%80%EB%A0%A8))
+* [cordova plugin 설치 가이드](./cordova-plugin-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
+  * [javascript API 가이드](./cordova-javascript-api-%EA%B0%80%EC%9D%B4%EB%93%9C)
 * [릴리스 노트](./Release-note)
 * [FAQ](./FAQ)

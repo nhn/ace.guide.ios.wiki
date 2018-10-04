@@ -1,20 +1,21 @@
-AceCounter Plus iOS SDK 설치 가이드 입니다.
+AceCounter Plus native iOS SDK 설치 가이드 입니다.
 
 # 구성
-* [SDK 다운로드](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#sdk-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C)
-* [Project에 SDK 추가하는 방법](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#project%EC%97%90-sdk-%EC%B6%94%EA%B0%80%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95)
-* [Info.plist 설정](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#infoplist-%EC%84%A4%EC%A0%95)
-* [objective-c 개발 환경의 경우](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#objective-c-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD%EC%9D%98-%EA%B2%BD%EC%9A%B0)
-* [ACE iOS SDK는 Universal Build로 fat file 형태로 제공됩니다.](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#ace-ios-sdk%EB%8A%94-universal-build%EB%A1%9C-fat-file-%ED%98%95%ED%83%9C%EB%A1%9C-%EC%A0%9C%EA%B3%B5%EB%90%A9%EB%8B%88%EB%8B%A4)
-* [framework import 하기](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#framework-import-%ED%95%98%EA%B8%B0)
-* [SDK 초기화 하기](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#sdk-%EC%B4%88%EA%B8%B0%ED%99%94-%ED%95%98%EA%B8%B0)
-* [기본적인 페이지뷰(PageView) 수집 방법](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%ED%8E%98%EC%9D%B4%EC%A7%80%EB%B7%B0pageview-%EC%88%98%EC%A7%91-%EB%B0%A9%EB%B2%95)
-* [Hybrid/Web App에 ACE SDK 적용 하기](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#hybridweb-app%EC%97%90-ace-sdk-%EC%A0%81%EC%9A%A9-%ED%95%98%EA%B8%B0)
-  * [UIWebView](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#uiwebview)
-  * [WKWebView](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#wkwebview)
-* [DeepLink](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#deeplink)
-* [Push 서비스](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#push-%EC%84%9C%EB%B9%84%EC%8A%A4)
-  * [APNS](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#apns)
+* [SDK 다운로드](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#sdk-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C)
+* [Project에 SDK 추가하는 방법](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#project%EC%97%90-sdk-%EC%B6%94%EA%B0%80%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95)
+* [Info.plist 설정](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#infoplist-%EC%84%A4%EC%A0%95)
+* [AceCounter Plus SID 설정](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#user-content-acecounter-plus-sid-설정)
+* [objective-c 개발 환경의 경우](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#objective-c-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD%EC%9D%98-%EA%B2%BD%EC%9A%B0)
+* [ACE iOS SDK는 Universal Build로 fat file 형태로 제공됩니다.](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#ace-ios-sdk%EB%8A%94-universal-build%EB%A1%9C-fat-file-%ED%98%95%ED%83%9C%EB%A1%9C-%EC%A0%9C%EA%B3%B5%EB%90%A9%EB%8B%88%EB%8B%A4)
+* [framework import 하기](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#framework-import-%ED%95%98%EA%B8%B0)
+* [SDK 초기화 하기](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#sdk-%EC%B4%88%EA%B8%B0%ED%99%94-%ED%95%98%EA%B8%B0)
+* [기본적인 페이지뷰(PageView) 수집 방법](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%ED%8E%98%EC%9D%B4%EC%A7%80%EB%B7%B0pageview-%EC%88%98%EC%A7%91-%EB%B0%A9%EB%B2%95)
+* [Hybrid/Web App에 ACE SDK 적용 하기](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#hybridweb-app%EC%97%90-ace-sdk-%EC%A0%81%EC%9A%A9-%ED%95%98%EA%B8%B0)
+  * [UIWebView](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#uiwebview)
+  * [WKWebView](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#wkwebview)
+* [DeepLink](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#deeplink)
+* [Push 서비스](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#push-%EC%84%9C%EB%B9%84%EC%8A%A4)
+  * [APNS](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#apns)
 
 ## SDK 다운로드
 ACECounter Plus 관리자 페이지에서 서비스 관리 > 분석 스크립트 선택 > 다운로드
@@ -23,14 +24,17 @@ ACECounter Plus 관리자 페이지에서 서비스 관리 > 분석 스크립트
 </p>
 
 ## Project에 SDK 추가하는 방법
+
 1. Framework 추가하기 (Xcode>프로젝트파일> AceTM-x.y.z.framework Drag&Drop)
 <p align="center">
 <img src="./assets/README1.png"/>
 </p>
+
 2. Framwoke 설정하기 (프로젝트>Embedded Binaries> AceTM-x.y.z.framework 추가)
 <p align="center">
 <img src="./assets/README2.png"/>
 </p>
+
 3. 중복 확인
   * Framwork 링크 제거(경우에 따라 Linked Frameworks and Libraries가 두개 추가 될 수 있음)
   * 프로젝트>프로젝트>Embedded Binaries>AceTM-x.y.z.framework 추가>AceTM-x.y.z.framework 가 1개만 있을 수 있도록 다른 하나 삭제
@@ -39,21 +43,29 @@ ACECounter Plus 관리자 페이지에서 서비스 관리 > 분석 스크립트
   </p>
 
 ## Info.plist 설정
-1. 인터넷 퍼미션 추가
+* 인터넷 퍼미션 추가
 <p align="center">
 <img src="./assets/README5.png"/>
 </p>
-2. AceCounter Plus SID 설정
+
+## AceCounter Plus SID 설정
+* Info.plist에 ACECOUNTER_SID key 추가 (deprecated 1.2.0)
   * ACECOUNTER_SID 이름으로 추가 후 할당 받은 sid 입력
 <p align="center">
 <img src="./assets/README6.png"/>
 </p>
+
+* AppDelegate에서 초기화시 ACECOUNTER_SID 주입 (recommend)
+  * [SDK 초기화 하기](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#sdk-%EC%B4%88%EA%B8%B0%ED%99%94-%ED%95%98%EA%B8%B0)를 참고하세요.
 
 ## objective-c 개발 환경의 경우
 * Build Settings > Always Embed Swift Standard Libraries 를 YES로 변경
 <p align="center">
 <img src="./assets/always_embed_swift_standard_lib.png"/>
 </p>
+
+* 브릿지 헤더파일을 import 해서 사용이 가능합니다.
+  * `#import <AceTM/AceTM-Swift.h>`
 
 ## ACE iOS SDK는 Universal Build로 fat file 형태로 제공됩니다.
 * Universal Build로 아래와 같이 모든 아키텍쳐가 포함된 파일이므로 앱 스트어 배포시에는 x86_64, i386 아키텍처를 제거해서 배포해야합니다.
@@ -99,10 +111,10 @@ done
 ```
 * `중요`
   * 위 `run script`는 Embed frameworks가 선행된 뒤에 실행되야하기 때문에 아래 그림과 같이 순서를 지켜주시기 바랍니다.
+  * 만약, 다른 `run script`가 있을 경우 가장 하단에 추가해주시기 바랍니다.
 <p align="center">
 <img src="./assets/embed_frameworks_first.png"/>
 </p>
-  * 다른 `run script`를 이미 사용중이시라면 위 아키텍처를 삭제하는 `run script`를 가장 하단에 추가해주시기 바랍니다.
 
 ## framework import 하기
 ```swift
@@ -122,7 +134,12 @@ AceCounter Plus iOS SDK를 실행하기 위해서는 아래와 같은 초기화�
 ```swift
 // in swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-    AceTM.appDidFinishLaunching(responder: self)
+    let aceConfiguration: AceConfiguration = AceConfiguration.Builder()
+            .setServiceId(serviceId: "YOUR_ACECOUNTER_SID")
+            .setDebugMode(debug: true)
+            .setCordovaPluginMode(cordovaPluginMode: false)
+            .build()
+    AceTM.appDidFinishLaunching(configuration: aceConfiguration)
     return true
 }
 ```
@@ -130,7 +147,10 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```objectivec
 // in objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [AceTM appDidFinishLaunchingWithResponder:self];
+    AceConfiguration *aceConfiguration = [[[[[[Builder alloc] init] setServiceIdWithServiceId:@"YOUR_ACECOUNTER_SID"]
+                                            setDebugModeWithDebug:YES]
+                                           setCordovaPluginModeWithCordovaPluginMode:NO] build];
+    [AceTM appDidFinishLaunchingWithConfiguration:aceConfiguration];
     return YES;
 }
 ```
