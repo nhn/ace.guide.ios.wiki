@@ -19,10 +19,6 @@
 * Internet 연결 가능한 iOS App Project
 * Deployment Target 8.0 이상
 
-## 추가 지원 환경
-* cordova plugin 지원
-    * [cordova plugin 설치 가이드](./cordova-plugin-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C) 참고하세요.
-
 ## SDK 사용을 위한 방화벽 설정
 * 다음 도메인에 대해 양방향 통신이 가능해야 합니다.
     * https://policy.acecounter.com
