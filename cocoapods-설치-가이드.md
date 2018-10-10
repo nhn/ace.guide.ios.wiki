@@ -31,5 +31,8 @@ $ pod update
 ## framework import 하기
 * [framework import 하기](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#framework-import-%ED%95%98%EA%B8%B0) 와 동일
 
+## objective-c 개발 환경의 경우
+* [objective-c 개발 환경의 경우](./native-설치-가이드#objective-c-개발-환경의-경우) 와 동일
+
 ## SDK 초기화 하기
 * [SDK 초기화 하기](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#sdk-%EC%B4%88%EA%B8%B0%ED%99%94-%ED%95%98%EA%B8%B0) 와 동일
