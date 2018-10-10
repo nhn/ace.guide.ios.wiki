@@ -1,5 +1,13 @@
 AceCounter Plus iOS SDK 릴리스 노트 입니다.
 
+* 1.2.7
+    * 웹앱 API 수정
+        * 기존 웹뷰에따라 API 따로 제공하던 것을 webViewDidStartLoad, webViewDidFinishLoad로 통일
+    * Cocoapods 지원
+* 1.2.6
+    * 웹앱 API 수정
+        * 기존 웹뷰에따라 API 따로 제공하던 것을 webViewDidStartLoad, webViewDidFinishLoad로 통일
+    * Cocoapods 지원
 * 1.2.5
     * Xcode 10.x에서 사용을 위해 배포, swift 4.2 대응
 * 1.2.4
