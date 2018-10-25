@@ -178,6 +178,8 @@ override func viewDidLoad() {
 ```
 
 ## Hybrid/Web App에 ACE SDK 적용 하기
+* [UIWebView](https://developer.apple.com/documentation/uikit/uiwebview)는 iOS 12에서 deprecated 됐습니다.
+* [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)를 권장합니다.
 #### UIWebView
 ```swift
 // in swift
@@ -275,11 +277,11 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        AceTM.wkWebViewDidFinishLoad(webView: webView)
+        AceTM.webViewDidFinishLoad(webView: webView)
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-        AceTM.wkWebViewDidStartLoad(webView: webView)
+        AceTM.webViewDidStartLoad(webView: webView)
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -290,7 +292,8 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
 
 ```objectivec
 // in objc
-@import WebKit;
+#import <WebKit/WebKit.h>
+#import <AceTM/AceTM-Swift.h>
 
 @interface HybridWKWebviewViewController () <WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler>
 
@@ -319,11 +322,11 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
 }
 
 - (void)webView:(WKWebView *)webView didStartProvisionalNavigation:(null_unspecified WKNavigation *)navigation {
-    [AceTM wkWebViewDidStartLoadWithWebView:webView];
+    [AceTM webViewDidStartLoadWithWebView:webView];
 }
 
 - (void)webView:(WKWebView *)webView didFinishNavigation:(null_unspecified WKNavigation *)navigation {
-    [AceTM wkWebViewDidFinishLoadWithWebView:webView];
+    [AceTM webViewDidFinishLoadWithWebView:webView];
 }
 
 - (void)userContentController:(WKUserContentController *)userContentController
@@ -331,6 +334,94 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
     [AceTM userContentController:userContentController didReceive:message];
 }
 @end
+```
+
+## 기타
+* js에서 출력되는 모든 console.log를 xcode 콘솔에서 확인하기
+    * native iOS Ace SDK가 정상적으로 설치된 경우, 다음 코드를 삽입하면 Xcode 콘솔창에 javascript console.log가 표시 됩니다.
+
+#### swift
+```swift
+// AceScriptMessageHandler 파일 생성
+import Foundation
+import WebKit
+
+class AceScriptMessageHandler: NSObject, WKScriptMessageHandler {
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        print(">> JS Console log: \(message.body)")
+    }
+}
+```
+```swift
+@IBOutlet var wkwebView: WKWebView!
+
+var config: WKWebViewConfiguration = WKWebViewConfiguration()
+var jsctrl: WKUserContentController = WKUserContentController()
+
+override func viewDidLoad() {
+    super.viewDidLoad()
+    AceTM.viewDidLoad(responder: self, autoPv: false)
+
+    classNameLabel.text = String(describing: HybridWKWebViewViewController.self)
+    guard let myURL = URL(string: "YOUR_DOMAIN_ADDRESS") else { return }
+    let myRequest = URLRequest(url: myURL)
+    let aceScriptMessageHandler: AceScriptMessageHandler = AceScriptMessageHandler()
+    AceTM.showJSLog(webView: wkwebView, scriptMessageHandler: aceScriptMessageHandler, wkUserContentController: jsctrl)
+    wkwebView.load(myRequest)
+}
+```
+
+#### objective-c
+
+```objectivec
+#import <WebKit/WebKit.h>
+#import <AceTM/AceTM-Swift.h>
+
+@interface AceScriptMessageHandler : NSObject <WKScriptMessageHandler>
+
+@end
+
+@implementation AceScriptMessageHandler
+
+- (void)userContentController:(WKUserContentController *)userContentController didReceiveScriptMessage:(WKScriptMessage *)message {
+    NSLog(@">> JS Console log: %@<<", message.body);
+}
+
+@end
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    // Do any additional setup after loading the view from its nib.
+
+    [AceTM viewDidLoadWithResponder:self autoPv:NO];
+    if ([self.webView class] == [WKWebView class]) {
+        NSLog(@"%s, [Line %d], success WKWebView casting", __PRETTY_FUNCTION__, __LINE__);
+        WKWebView *wkWebView = (WKWebView *)self.webView;
+        WKUserContentController *userContentController = wkWebView.configuration.userContentController;
+        AceScriptMessageHandler *scriptHandler = [[AceScriptMessageHandler alloc] init];
+        [AceTM showJSLogWithWebView:wkWebView scriptMessageHandler:scriptHandler wkUserContentController:userContentController];
+    }
+    else if ([self.webView class] == [UIWebView class]) {
+        NSLog(@"%s, [Line %d], success UIWebView casting", __PRETTY_FUNCTION__, __LINE__);
+        [AceTM showJSLogWithWebView:(UIWebView *)self.webView];
+    }
+    else {
+        NSLog(@"%s, [Line %d], failure unknown webview class", __PRETTY_FUNCTION__, __LINE__);
+    }
+    [AceTM injectServiceIdWithHybridFlagAtWebView:self.webView isCordovaPlugin:YES];
+}
+```
+
+#### swift, objective-c 공통 적용
+* 수집할 웹 페이지
+```html
+<script type="text/javascript">
+    window.onerror = function(message, source, lineno, colno, error) {
+        var errorMessage = message + "\t(" + source + ":" + lineno + ")";
+        console.error(errorMessage);
+    };
+</script>
 ```
 
 ## DeepLink
