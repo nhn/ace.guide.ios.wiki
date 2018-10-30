@@ -3,9 +3,11 @@ AceCounter Plus iOS SDK 릴리스 노트 입니다.
 * 1.2.9
     * native 전송 log 포맷 json으로 변경
     * cid를 Xcode 로그 창에서 확인할수 있도록 추가
+    * addCart API invalid URL 이슈 수정
 * 1.2.8
     * native 전송 log 포맷 json으로 변경
     * cid를 Xcode 로그 창에서 확인할수 있도록 추가
+    * addCart API invalid URL 이슈 수정
 * 1.2.7
     * 웹앱 API 수정
         * 기존 웹뷰에따라 API 따로 제공하던 것을 webViewDidStartLoad, webViewDidFinishLoad로 통일
