@@ -49,13 +49,7 @@ ACECounter Plus 관리자 페이지에서 서비스 관리 > 분석 스크립트
 </p>
 
 ## AceCounter Plus SID 설정
-* Info.plist에 ACECOUNTER_SID key 추가 (deprecated 1.2.0)
-  * ACECOUNTER_SID 이름으로 추가 후 할당 받은 sid 입력
-<p align="center">
-<img src="./assets/README6.png"/>
-</p>
-
-* AppDelegate에서 초기화시 ACECOUNTER_SID 주입 (recommend)
+* AppDelegate에서 초기화시 ACECOUNTER_SID 주입
   * [SDK 초기화 하기](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#sdk-%EC%B4%88%EA%B8%B0%ED%99%94-%ED%95%98%EA%B8%B0)를 참고하세요.
 
 ## objective-c 개발 환경의 경우
