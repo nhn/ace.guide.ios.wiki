@@ -1,5 +1,17 @@
 AceCounter Plus iOS SDK 릴리스 노트 입니다.
 
+* 1.3.9
+    * 안전성 강화
+* 1.3.8
+    * 안전성 강화
+* 1.3.3
+    * 안정성 강화
+    * UIResponder 파라미터 받던 API 수정
+    * 객체를 파라미터로 받던 것들을 optional/nullable로 수정
+* 1.3.2
+    * 안정성 강화
+    * UIResponder 파라미터 받던 API 수정
+    * 객체를 파라미터로 받던 것들을 optional/nullable로 수정
 * 1.2.9
     * native 전송 log 포맷 json으로 변경
     * cid를 Xcode 로그 창에서 확인할수 있도록 추가

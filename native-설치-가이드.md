@@ -165,7 +165,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 // in swift
 override func viewDidLoad() {
     super.viewDidLoad()
-    AceTM.viewDidLoad(responder: self)
+    AceTM.viewDidLoad()
 }
 ```
 
@@ -173,7 +173,7 @@ override func viewDidLoad() {
 // in objc
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [AceTM viewDidLoadWithResponder:self autoPv:YES];
+    [AceTM viewDidLoadWithAutoPv:YES];
 }
 ```
 
@@ -188,7 +188,7 @@ class HybridViewController: UIViewController, UIWebViewDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        AceTM.viewDidLoad(responder: self, autoPv: false)
+        AceTM.viewDidLoad(autoPv: false)
         let request = URLRequest(url: URL(string: "YOUR_DOMAIN_ADDRESS")!)
         mWebView.loadRequest(request)
         mWebView.delegate = self
@@ -222,7 +222,7 @@ class HybridViewController: UIViewController, UIWebViewDelegate {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [AceTM viewDidLoadWithResponder:self autoPv:NO];
+    [AceTM viewDidLoadWithAutoPv:NO];
     NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:@"YOUR_DOMAIN_ADDRESS"]];
     [mWebView loadRequest:request];
     [mWebView setDelegate:self];
@@ -268,7 +268,7 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        AceTM.viewDidLoad(responder: self, autoPv: false)
+        AceTM.viewDidLoad(autoPv: false)
 
         classNameLabel.text = String(describing: HybridWKWebViewViewController.self)
         guard let myURL = URL(string: "YOUR_DOMAIN_ADDRESS") else { return }
@@ -304,7 +304,7 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [AceTM viewDidLoadWithResponder:self autoPv:NO];
+    [AceTM viewDidLoadWithAutoPv:NO];
 
     WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
     WKUserContentController *jsctrl = [[WKUserContentController alloc] init];
@@ -360,7 +360,7 @@ var jsctrl: WKUserContentController = WKUserContentController()
 
 override func viewDidLoad() {
     super.viewDidLoad()
-    AceTM.viewDidLoad(responder: self, autoPv: false)
+    AceTM.viewDidLoad(autoPv: false)
 
     classNameLabel.text = String(describing: HybridWKWebViewViewController.self)
     guard let myURL = URL(string: "YOUR_DOMAIN_ADDRESS") else { return }
@@ -389,27 +389,55 @@ override func viewDidLoad() {
 
 @end
 
+@interface HybridWKWebviewViewController () <WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler>
+
+@end
+@synthesize wkWebView;
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+    [AceTM viewDidLoadWithAutoPv:NO];
 
-    [AceTM viewDidLoadWithResponder:self autoPv:NO];
-    if ([self.webView class] == [WKWebView class]) {
-        NSLog(@"%s, [Line %d], success WKWebView casting", __PRETTY_FUNCTION__, __LINE__);
-        WKWebView *wkWebView = (WKWebView *)self.webView;
-        WKUserContentController *userContentController = wkWebView.configuration.userContentController;
-        AceScriptMessageHandler *scriptHandler = [[AceScriptMessageHandler alloc] init];
-        [AceTM showJSLogWithWebView:wkWebView scriptMessageHandler:scriptHandler wkUserContentController:userContentController];
-    }
-    else if ([self.webView class] == [UIWebView class]) {
-        NSLog(@"%s, [Line %d], success UIWebView casting", __PRETTY_FUNCTION__, __LINE__);
-        [AceTM showJSLogWithWebView:(UIWebView *)self.webView];
-    }
-    else {
-        NSLog(@"%s, [Line %d], failure unknown webview class", __PRETTY_FUNCTION__, __LINE__);
-    }
-    [AceTM injectServiceIdWithHybridFlagAtWebView:self.webView isCordovaPlugin:YES];
+    WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
+    WKUserContentController *jsctrl = [[WKUserContentController alloc] init];
+
+    [config setUserContentController:jsctrl];
+
+    CGRect mainFrame = [[UIScreen mainScreen] bounds];
+    CGRect webViewFrame = CGRectMake(mainFrame.origin.x,
+                                     mainFrame.origin.y,
+                                     mainFrame.size.width, mainFrame.size.height);
+    NSURL *url = [NSURL URLWithString:@"http://m.acecounter.com/"];
+    NSURLRequest *request = [NSURLRequest requestWithURL:url];
+    wkWebView = [[WKWebView alloc] initWithFrame:webViewFrame configuration:config];
+    [wkWebView setUIDelegate:self];
+    [wkWebView setNavigationDelegate:self];
+    [wkWebView loadRequest:request];
+    [AceTM loadView:self wkUserContentController:jsctrl];
+    WKUserContentController *userContentController = wkWebView.configuration.userContentController;
+    AceScriptMessageHandler *scriptHandler = [[AceScriptMessageHandler alloc] init];
+    [AceTM showJSLogWithWebView:wkWebView scriptMessageHandler:scriptHandler wkUserContentController:userContentController];
+}
+
+- (void)webView:(WKWebView *)webView didStartProvisionalNavigation:(null_unspecified WKNavigation *)navigation {
+    NSLog(@"%s called", __FUNCTION__);
+    [AceTM webViewDidStartLoadWithWebView:webView];
+}
+
+- (void)webView:(WKWebView *)webView didFinishNavigation:(null_unspecified WKNavigation *)navigation {
+    NSLog(@"%s called", __FUNCTION__);
+    [AceTM webViewDidFinishLoadWithWebView:webView];
+}
+
+- (void)webView:(WKWebView *)webView didFailNavigation:(null_unspecified WKNavigation *)navigation withError:(NSError *)error {
+    NSLog(@"%s called", __FUNCTION__);
+}
+
+- (void)userContentController:(WKUserContentController *)userContentController didReceiveScriptMessage:(WKScriptMessage *)message {
+    NSLog(@"%s called", __FUNCTION__);
+    [AceTM userContentController:userContentController didReceive:message];
 }
 ```
 
