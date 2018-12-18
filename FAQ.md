@@ -32,13 +32,13 @@ Xcode의 Console 창에 오류 메세지가 없는지 확인합니다.
 
 ### 3단계 : 페이지뷰(PageView) 수집 코드 확인
 기능이 정상적으로 동작하려면 페이지뷰가 수집이 되어야 합니다.  
-[설치가이드](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)를 참조하여 누락된 사항이 있는지 점검해봅니다.
+[설치 가이드](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%ED%8E%98%EC%9D%B4%EC%A7%80%EB%B7%B0pageview-%EC%88%98%EC%A7%91-%EB%B0%A9%EB%B2%95)를 참조하여 누락된 사항이 있는지 점검해봅니다.
 
 <br>
 
 ## Q : SDK를 설치하고 앱 배포 또는 validate 검사시 x86_64, i386 오류가 납니다.
 * ACE iOS SDK는 앱 배포 또는 아이폰에 빌드시 추가작업이 필요합니다.
-  * [ACE iOS SDK는 Universal Build로 fat file 형태로 제공됩니다.](./%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#ace-ios-sdk%EB%8A%94-universal-build%EB%A1%9C-fat-file-%ED%98%95%ED%83%9C%EB%A1%9C-%EC%A0%9C%EA%B3%B5%EB%90%A9%EB%8B%88%EB%8B%A4) 참고바랍니다.
+  * [ACE iOS SDK는 Universal Build로 fat file 형태로 제공됩니다.](./native-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C#ace-ios-sdk%EB%8A%94-universal-build%EB%A1%9C-fat-file-%ED%98%95%ED%83%9C%EB%A1%9C-%EC%A0%9C%EA%B3%B5%EB%90%A9%EB%8B%88%EB%8B%A4) 참고바랍니다.
 * `run script`를 앱 타겟에 추가하지 않고 앱을 배포하거나 validate 검사를 하면 아래와 같은 오류가 발생합니다.
 * `run script`를 `Build Phases` 가장 하단에 있도록 합니다.
 <p align="center">
