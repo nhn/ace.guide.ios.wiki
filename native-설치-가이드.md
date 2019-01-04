@@ -19,34 +19,32 @@ AceCounter Plus native iOS SDK 설치 가이드 입니다.
 
 ## SDK 다운로드
 ACECounter Plus 관리자 페이지에서 서비스 관리 > 분석 스크립트 선택 > 다운로드
-<p align="center">
-<img src="./assets/download_sdk.png"/>
-</p>
+
+![download_sdk](./assets/download_sdk.png)
 
 ## Project에 SDK 추가하는 방법
 
 1. Framework 추가하기 (Xcode>프로젝트파일> AceTM-x.y.z.framework Drag&Drop)
-<p align="center">
-<img src="./assets/README1.png"/>
-</p>
+
+![README1](./assets/README1.png)
 
 2. Framwoke 설정하기 (프로젝트>Embedded Binaries> AceTM-x.y.z.framework 추가)
-<p align="center">
-<img src="./assets/README2.png"/>
-</p>
+
+![README2](./assets/README2.png)
+<!-- <p>
+<img src="./assets/README2.png" with="40%" height="40%">
+</p> -->
 
 3. 중복 확인
   * Framwork 링크 제거(경우에 따라 Linked Frameworks and Libraries가 두개 추가 될 수 있음)
   * 프로젝트>프로젝트>Embedded Binaries>AceTM-x.y.z.framework 추가>AceTM-x.y.z.framework 가 1개만 있을 수 있도록 다른 하나 삭제
-  <p align="center">
-  <img src="./assets/README3.png"/>
-  </p>
+
+  ![README3](./assets/README3.png)
 
 ## Info.plist 설정
 * 인터넷 퍼미션 추가
-<p align="center">
-<img src="./assets/README5.png"/>
-</p>
+
+![README5](./assets/README5.png)
 
 ## AceCounter Plus SID 설정
 * AppDelegate에서 초기화시 ACECOUNTER_SID 주입
@@ -54,25 +52,23 @@ ACECounter Plus 관리자 페이지에서 서비스 관리 > 분석 스크립트
 
 ## objective-c 개발 환경의 경우
 * Build Settings > Always Embed Swift Standard Libraries 를 YES로 변경
-<p align="center">
-<img src="./assets/always_embed_swift_standard_lib.png"/>
-</p>
+
+![always_embed_swift_standard_lib](./assets/always_embed_swift_standard_lib.png)
 
 * 브릿지 헤더파일을 import 해서 사용이 가능합니다.
   * `#import <AceTM/AceTM-Swift.h>`
 
 ## ACE iOS SDK는 Universal Build로 fat file 형태로 제공됩니다.
 * Universal Build로 아래와 같이 모든 아키텍쳐가 포함된 파일이므로 앱 스트어 배포시에는 x86_64, i386 아키텍처를 제거해서 배포해야합니다.
-<p align="center">
-<img src="./assets/architectures.png"/>
-</p>
+
+![architectures](./assets/architectures.png)
 
 * Build Phases > + 버튼 눌러서 run script 추가
-<p align="center">
-<img src="./assets/add_run_script.png"/>
-</p>
+
+![add_run_script](./assets/add_run_script.png)
 
 * 아래 코드를 복사해서 script에 붙여넣기
+
 ```
 APP_PATH="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
 
@@ -106,11 +102,11 @@ done
 * `중요`
   * 위 `run script`는 Embed frameworks가 선행된 뒤에 실행되야하기 때문에 아래 그림과 같이 순서를 지켜주시기 바랍니다.
   * 만약, 다른 `run script`가 있을 경우 가장 하단에 추가해주시기 바랍니다.
-<p align="center">
-<img src="./assets/embed_frameworks_first.png"/>
-</p>
+
+  ![embed_frameworks_first](./assets/embed_frameworks_first.png)
 
 ## framework import 하기
+
 ```swift
 // in swift
 import AceTM
@@ -125,6 +121,7 @@ import AceTM
 AceCounter Plus iOS SDK를 실행하기 위해서는 아래와 같은 초기화가 필요합니다.  
 
 1. AppDelegate (반드시 didFinishLaunching 함수에 삽입)
+
 ```swift
 // in swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
@@ -154,7 +151,8 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 > 페이지뷰 란?  
 > 방문자가 페이지를 열어본 횟수를 말합니다. 네이티브 앱의 경우 각 UIViewController의 viewDidLoad가 호출된 횟수 입니다.  
 
-각 UIViewController의 viewDidLoad() 함수에 아래 코드 삽입 :
+각 UIViewController의 viewDidLoad() 함수에 아래 코드 삽입
+
 ```swift
 // in swift
 override func viewDidLoad() {
@@ -175,6 +173,7 @@ override func viewDidLoad() {
 * [UIWebView](https://developer.apple.com/documentation/uikit/uiwebview)는 iOS 12에서 deprecated 됐습니다.
 * [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)를 권장합니다.
 #### UIWebView
+
 ```swift
 // in swift
 class HybridViewController: UIViewController, UIWebViewDelegate {
@@ -238,6 +237,7 @@ class HybridViewController: UIViewController, UIWebViewDelegate {
 ```
 
 #### WKWebView
+
 ```swift
 // in swift
 import WebKit
@@ -335,6 +335,7 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
     * native iOS Ace SDK가 정상적으로 설치된 경우, 다음 코드를 삽입하면 Xcode 콘솔창에 javascript console.log가 표시 됩니다.
 
 #### swift
+
 ```swift
 // AceScriptMessageHandler 파일 생성
 import Foundation
@@ -437,6 +438,7 @@ override func viewDidLoad() {
 
 #### swift, objective-c 공통 적용
 * 수집할 웹 페이지
+
 ```html
 <script type="text/javascript">
     window.onerror = function(message, source, lineno, colno, error) {
@@ -452,11 +454,11 @@ override func viewDidLoad() {
 * 프로젝트 > Info 선택합니다.
 * URL Schemes는 “ACE” + SID 구성으로 입력합니다. (중요: 반드시 대문자로 입력할것)
 * identifier는 앱 프로젝트의 번들 id 입력합니다.
-<p align="center">
-<img src="./assets/deep_link.png"/>
-</p>
 
-AppDelegate 에 deeplink 수신시 호출되는 delegate 메서드에 코드 추가:
+![deep_link](./assets/deep_link.png)
+
+AppDelegate 에 deeplink 수신시 호출되는 delegate 메서드에 코드 추가
+
 ```swift
 // in swift
 func application(_ app: UIApplication, open url: URL, options: [UIApplicationOpenURLOptionsKey : Any] = [:]) -> Bool {
@@ -482,12 +484,15 @@ func application(_ application: UIApplication, handleOpen url: URL) -> Bool {
 #### APNS
 1. APNS 적용법
     * [공식 문서](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns)
-2. AppDelegate 에 APNS 수신시 호출되는 delegate 메서드에 코드 추가:
+2. AppDelegate 에 APNS 수신시 호출되는 delegate 메서드에 코드 추가
+
 ```swift
 // in swift
 import UserNotifications
 
-func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+func userNotificationCenter(_ center: UNUserNotificationCenter,
+    didReceive response: UNNotificationResponse,
+    withCompletionHandler completionHandler: @escaping () -> Void) {
     AceTM.push(data: response.notification.request.content.userInfo)
 
     completionHandler()

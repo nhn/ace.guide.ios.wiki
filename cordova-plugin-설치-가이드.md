@@ -32,9 +32,8 @@ AceCounter Plus cordova plugin iOS SDK 설치 가이드 입니다.
 
 ## bundle ID 확인
 * cordova/IONIC 프로젝트의 config.xml 파일에 widget id 값이 서비스 추가 입력한 bundle ID와 동일한지 확인합니다.
-<p align="center">
-<img src="./assets/server_bundle_id.png"/>
-</p>
+
+![server_bundle_id](./assets/server_bundle_id.png)
 
 ## Plugin 설치
 1. cordova/IONIC 프로젝트에 native SDK를 위 내용을 참고해 설치
@@ -43,9 +42,8 @@ AceCounter Plus cordova plugin iOS SDK 설치 가이드 입니다.
 ionic cordova build ios
 ```
 3. 다운받은 SDK에 plugins_src 폴더채 cordova/IONIC 프로젝트로 복사, 붙여넣기 합니다.
-<p align="center">
-<img src="./assets/plugins_src_copy.png"/>
-</p>
+
+![plugins_src_copy](./assets/plugins_src_copy.png)
 4. 프로젝트 위치에서 아래 명령어를 실행합니다.
 
 ```
@@ -56,6 +54,7 @@ cordova plugin add plugins_src/AceSDK
 ionic cordova plugin add plugins_src/AceSDK
 ```
 5. 다음 명령어를 실행해 정상 빌드를 확인합니다.
+
 ```
 ionic cordova build ios
 ```
@@ -67,6 +66,7 @@ ionic cordova build ios
 IONIC 프로젝트를 생성하면 기본으로 생성되는 Home 을 기준으로 설명합니다.
 
 1. AceSDK plugin 사용을 위해 `declare let AceSDK: any;`를 추가합니다.
+
 ```typescript
 import { Component } from '@angular/core';
 import { Platform } from 'ionic-angular';
@@ -80,6 +80,7 @@ declare let AceSDK: any;
 ```
 2. init를 호출해 초기화합니다.
 * 상세 내용은 [javascript API 가이드](./cordova-javascript-api-%EA%B0%80%EC%9D%B4%EB%93%9C#acesdkinitserviceid-isdebugmode-successcallback-failurecallback) 참고하세요.
+
 ```typescript
 AceSDK.init('YOUR_ACECOUNTER_SID', true, function (result) {
     alert(JSON.stringify(result, undefined, 2));
@@ -95,6 +96,7 @@ AceSDK.init('YOUR_ACECOUNTER_SID', true, function (result) {
     * 2018-09 현재 Ace iOS cordova plugin은 Ace 웹스크립트를 통해서 연동합니다.
         * Ace iOS native, cordova plugin 2개만으로는 연동하기 어렵습니다.
     * 자세한 것은 Ace 웹스크립트 가이드를 참고하세요
+
 ```typescript
 import { Component } from '@angular/core';
 import { Platform } from 'ionic-angular';
@@ -175,6 +177,7 @@ export class HomePage {
 ## ACE 웹스크립트 적용하기
 * Ace 웹 스크립트가 필요할 경우 적용
 * Ace 웹 스크립트와 연동하는 경우 Ace 웹스크립트 가이드를 참고하세요
+
 ```html
 <script type="text/javascript">
 var AceTM=function(){this._queue=[];}
@@ -193,6 +196,7 @@ _cn.rnd=(new Date().getTime());for(var _alx in _cn){var _ct=String(_cn[_alx]).su
 ## 기타
 * js에서 출력되는 모든 console.log를 xcode 콘솔에서 확인하기
     * native iOS Ace SDK가 정상적으로 설치된 경우, 다음 코드를 삽입하면 Xcode 콘솔창에 javascript console.log가 표시 됩니다.
+
 ```objectivec
 #import <WebKit/WebKit.h>
 #import <AceTM/AceTM-Swift.h>
@@ -234,6 +238,7 @@ _cn.rnd=(new Date().getTime());for(var _alx in _cn){var _ct=String(_cn[_alx]).su
 ```
 
 * 수집할 웹 페이지
+
 ```html
 <script type="text/javascript">
     window.onerror = function(message, source, lineno, colno, error) {
