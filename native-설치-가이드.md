@@ -173,7 +173,8 @@ override func viewDidLoad() {
 * [UIWebView](https://developer.apple.com/documentation/uikit/uiwebview)는 iOS 12에서 deprecated 됐습니다.
 * [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)를 권장합니다.
 #### UIWebView
-
+* 중요 참고사항!!
+    * [UIWebView 메모리 해제시 다음 코드를 꼭 넣어주세요](./1.3-API-가이드%28웹앱-관련%29#uiwebview-메모리-해제시-다음-코드를-꼭-넣어주세요)
 ```swift
 // in swift
 class HybridViewController: UIViewController, UIWebViewDelegate {
@@ -328,124 +329,6 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
     [AceTM userContentController:userContentController didReceive:message];
 }
 @end
-```
-
-## 기타
-* js에서 출력되는 모든 console.log를 xcode 콘솔에서 확인하기
-    * native iOS Ace SDK가 정상적으로 설치된 경우, 다음 코드를 삽입하면 Xcode 콘솔창에 javascript console.log가 표시 됩니다.
-
-#### swift
-
-```swift
-// AceScriptMessageHandler 파일 생성
-import Foundation
-import WebKit
-
-class AceScriptMessageHandler: NSObject, WKScriptMessageHandler {
-    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        print(">> JS Console log: \(message.body)")
-    }
-}
-```
-```swift
-@IBOutlet var wkwebView: WKWebView!
-
-var config: WKWebViewConfiguration = WKWebViewConfiguration()
-var jsctrl: WKUserContentController = WKUserContentController()
-
-override func viewDidLoad() {
-    super.viewDidLoad()
-    AceTM.viewDidLoad(autoPv: false)
-
-    classNameLabel.text = String(describing: HybridWKWebViewViewController.self)
-    guard let myURL = URL(string: "YOUR_DOMAIN_ADDRESS") else { return }
-    let myRequest = URLRequest(url: myURL)
-    let aceScriptMessageHandler: AceScriptMessageHandler = AceScriptMessageHandler()
-    AceTM.showJSLog(webView: wkwebView, scriptMessageHandler: aceScriptMessageHandler, wkUserContentController: jsctrl)
-    wkwebView.load(myRequest)
-}
-```
-
-#### objective-c
-
-```objectivec
-#import <WebKit/WebKit.h>
-#import <AceTM/AceTM-Swift.h>
-
-@interface AceScriptMessageHandler : NSObject <WKScriptMessageHandler>
-
-@end
-
-@implementation AceScriptMessageHandler
-
-- (void)userContentController:(WKUserContentController *)userContentController didReceiveScriptMessage:(WKScriptMessage *)message {
-    NSLog(@">> JS Console log: %@<<", message.body);
-}
-
-@end
-
-@interface HybridWKWebviewViewController () <WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler>
-
-@end
-@synthesize wkWebView;
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    // Do any additional setup after loading the view from its nib.
-    [AceTM viewDidLoadWithAutoPv:NO];
-
-    WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
-    WKUserContentController *jsctrl = [[WKUserContentController alloc] init];
-
-    [config setUserContentController:jsctrl];
-
-    CGRect mainFrame = [[UIScreen mainScreen] bounds];
-    CGRect webViewFrame = CGRectMake(mainFrame.origin.x,
-                                     mainFrame.origin.y,
-                                     mainFrame.size.width, mainFrame.size.height);
-    NSURL *url = [NSURL URLWithString:@"http://m.acecounter.com/"];
-    NSURLRequest *request = [NSURLRequest requestWithURL:url];
-    wkWebView = [[WKWebView alloc] initWithFrame:webViewFrame configuration:config];
-    [wkWebView setUIDelegate:self];
-    [wkWebView setNavigationDelegate:self];
-    [wkWebView loadRequest:request];
-    [AceTM loadView:self wkUserContentController:jsctrl];
-    WKUserContentController *userContentController = wkWebView.configuration.userContentController;
-    AceScriptMessageHandler *scriptHandler = [[AceScriptMessageHandler alloc] init];
-    [AceTM showJSLogWithWebView:wkWebView scriptMessageHandler:scriptHandler wkUserContentController:userContentController];
-}
-
-- (void)webView:(WKWebView *)webView didStartProvisionalNavigation:(null_unspecified WKNavigation *)navigation {
-    NSLog(@"%s called", __FUNCTION__);
-    [AceTM webViewDidStartLoadWithWebView:webView];
-}
-
-- (void)webView:(WKWebView *)webView didFinishNavigation:(null_unspecified WKNavigation *)navigation {
-    NSLog(@"%s called", __FUNCTION__);
-    [AceTM webViewDidFinishLoadWithWebView:webView];
-}
-
-- (void)webView:(WKWebView *)webView didFailNavigation:(null_unspecified WKNavigation *)navigation withError:(NSError *)error {
-    NSLog(@"%s called", __FUNCTION__);
-}
-
-- (void)userContentController:(WKUserContentController *)userContentController didReceiveScriptMessage:(WKScriptMessage *)message {
-    NSLog(@"%s called", __FUNCTION__);
-    [AceTM userContentController:userContentController didReceive:message];
-}
-```
-
-#### swift, objective-c 공통 적용
-* 수집할 웹 페이지
-
-```html
-<script type="text/javascript">
-    window.onerror = function(message, source, lineno, colno, error) {
-        var errorMessage = message + "\t(" + source + ":" + lineno + ")";
-        console.error(errorMessage);
-    };
-</script>
 ```
 
 ## DeepLink
