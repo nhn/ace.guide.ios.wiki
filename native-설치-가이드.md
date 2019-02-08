@@ -265,7 +265,6 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
         super.viewDidLoad()
         AceTM.viewDidLoad(autoPv: false)
 
-        classNameLabel.text = String(describing: HybridWKWebViewViewController.self)
         guard let myURL = URL(string: "YOUR_DOMAIN_ADDRESS") else { return }
         let myRequest = URLRequest(url: myURL)
         wkwebView.load(myRequest)
@@ -313,6 +312,7 @@ class HybridWKWebViewViewController: UIViewController, WKNavigationDelegate, WKU
     [wkWebView setUIDelegate:self];
     [wkWebView setNavigationDelegate:self];
     [wkWebView loadRequest:request];
+    [AceTM loadView:self wkUserContentController:jsctrl];
     [self.view addSubview:wkWebView];
 }
 
