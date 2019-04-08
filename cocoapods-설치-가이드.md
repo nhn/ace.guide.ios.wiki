@@ -1,12 +1,13 @@
 항상 최신 버전에 연결하려면 SDK 자체를 다운로드하는 대신 CocoaPods를 사용하여 AceCounter Plus iOS SDK(AceAnalytics)에 연결하세요.
 
 * `중요`
-    * `1.3.15` swift 4.2 대응 framework 입니다.
-        * Xcode 10.x 이상의 환경에서 사용합니다.
-    * `1.3.14` swift 4.1 대응 framework 입니다.
-        * Xcode 9.3 <= `1.3.14` <= Xcode 9.4.1 의 환경에서 사용합니다.
-        * `pod 'AceAnalytics', '= 1.3.14'`
-        * swift 4.1 대응은 당분간 최신 버전에서 패치버전 1 낮은 버전으로 제공합니다.
+    * `1.3.18` Xcode 10.2 대응 framework 입니다.
+        * Xcode 10.2 이상의 환경에서 사용합니다.
+    * `1.3.17` Xcode 10.1 대응 framework 입니다.
+        * Xcode 10.0 <= `1.3.17` <= Xcode 10.1 의 환경에서 사용합니다.
+        * `pod 'AceAnalytics', '= 1.3.17'`
+        * Xcode 10.2 미만 대응은 당분간 최신 버전에서 패치버전 1 낮은 버전으로 제공합니다.
+    * Xcode 10.0 미만 버전은 대응하지 않습니다.
 
 1. 터미널 창에서 프로젝트 폴더로 이동합니다.
 2. [AceAnalytics](https://cocoapods.org/pods/AceAnalytics) Pod를 설치하기 전에 시스템에 [CocoaPods](https://cocoapods.org/) 젬을 설치해야 합니다.
