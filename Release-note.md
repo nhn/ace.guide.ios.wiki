@@ -1,7 +1,11 @@
 AceCounter Plus iOS SDK 릴리스 노트 입니다.
 
+* 1.3.20
+    * Xcode 10.2 이상에서 시뮬레이터 빌드시 `AceTM` 식별자를 찾을수 없다는 오류 수정
+* 1.3.19
+    * 안정성 강화
 * 1.3.18
-    * Xcode 10.2 이상 에서 `binaries use incompatible of Swift` 수정
+    * Xcode 10.2 이상에서 `binaries use incompatible of Swift` 수정
     * 버그 수정 및 안정성 강화
 * 1.3.17
     * 버그 수정 및 안정성 강화
