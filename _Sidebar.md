@@ -12,3 +12,4 @@
 * [CocoaPods 설치 가이드](./cocoapods-설치-가이드)
 * [릴리스 노트](./Release-note)
 * [FAQ](./FAQ)
+* [SDK 삭제 가이드](./SDK-삭제-가이드)
