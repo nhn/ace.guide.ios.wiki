@@ -5,7 +5,7 @@
 
 ![README1](./assets/README1.png)
 
-## 앱 프로젝트 파일
+## Linked Frameworks and Libraries
 * `Linked Frameworks and Libraries` 에 AceTM 이 포함된 framework 가 제거 됐는지 확인합니다.
 
 ![README3](./assets/README3.png)
